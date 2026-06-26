@@ -1,0 +1,70 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.classpath
+.project
+.settings/
+.DS_Store
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache/
+
+# Logs
+*.log
+logs/
+
+# Build
+build/
+.gradle/
+*.class
+
+# Environment
+.env
+.env.local
+*.properties.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Test reports
+test-reports/
+coverage/
+
+# Misc
+*.swp
+*.swo
+*~
+.tmp/

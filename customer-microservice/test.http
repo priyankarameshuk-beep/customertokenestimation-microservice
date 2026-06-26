@@ -1,0 +1,180 @@
+### Customer Microservice API - CRUD Tests
+### Base URL: http://localhost:8080
+### Auth Token: secret-token-key
+
+### ============ CREATE CUSTOMER (POST) ============
+POST http://localhost:8080/api/v1/customers
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+{
+  "firstName": "Aryan",
+  "lastName": "Khan",
+  "email": "Aryan.Khan@citi.com",
+  "phone": "15551235678",
+  "streetAddress": "123 Main Street",
+  "city": "New York",
+  "state": "NY",
+  "zipCode": "10001",
+  "country": "USA",
+  "dateOfBirth": "1990-01-15",
+  "accountType": "INDIVIDUAL",
+  "status": "ACTIVE",
+  "loyaltyPoints": 100,
+  "preferredLanguage": "en",
+  "timezone": "America/New_York"
+}
+
+### ============ CREATE CUSTOMER 2 (POST) ============
+POST http://localhost:8080/api/v1/customers
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "customer2.dev@example.com",
+  "phone": "15550124456",
+  "streetAddress": "456 Oak Avenue",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zipCode": "90001",
+  "country": "USA",
+  "dateOfBirth": "1985-05-20",
+  "accountType": "BUSINESS",
+  "status": "ACTIVE",
+  "loyaltyPoints": 250,
+  "preferredLanguage": "en",
+  "timezone": "America/Los_Angeles"
+}
+
+### ============ GET CUSTOMER BY ID (GET) ============
+GET http://localhost:8080/api/v1/customers/1
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ GET CUSTOMER 2 (GET) ============
+GET http://localhost:8080/api/v1/customers/2
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ LIST ALL CUSTOMERS - PAGE 0 (GET) ============
+GET http://localhost:8080/api/v1/customers?page=0&size=10
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ LIST ALL CUSTOMERS - PAGE 1 (GET) ============
+GET http://localhost:8080/api/v1/customers?page=1&size=5
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ UPDATE CUSTOMER (PUT) ============
+PUT http://localhost:8080/api/v1/customers/1
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "customer1.updated@example.com",
+  "phone": "15559999999",
+  "streetAddress": "789 Elm Street",
+  "city": "Boston",
+  "state": "MA",
+  "zipCode": "02101",
+  "country": "USA",
+  "dateOfBirth": "1990-01-15",
+  "accountType": "PREMIUM",
+  "status": "ACTIVE",
+  "loyaltyPoints": 500,
+  "preferredLanguage": "en",
+  "timezone": "America/New_York"
+}
+
+### ============ DELETE CUSTOMER (DELETE) ============
+DELETE http://localhost:8080/api/v1/customers/2
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ HEALTH CHECK (GET) ============
+GET http://localhost:8080/api/v1/customers/health
+Content-Type: application/json
+
+### ============ ESTIMATE COST - CREATE (GET) ============
+GET http://localhost:8080/api/v1/customers/estimate/create?firstName=Test&lastName=User&email=customer3.dev@example.com&phone=15550100123&streetAddress=100%20Test%20Lane&city=Test%20City&state=TS&zipCode=00000&country=USA&dateOfBirth=2000-01-01&accountType=INDIVIDUAL&status=ACTIVE&loyaltyPoints=50&preferredLanguage=en&timezone=America/Chicago
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ GET COST SUMMARY (GET) ============
+GET http://localhost:8080/api/v1/customers/analytics/cost-summary
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ ESTIMATE COST - UPDATE (POST) ============
+POST http://localhost:8080/api/v1/customers/estimate/update
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Customer",
+  "email": "updated.customer@example.com",
+  "phone": "15559999888",
+  "streetAddress": "Updated Address",
+  "city": "Updated City",
+  "state": "UC",
+  "zipCode": "88888",
+  "country": "USA",
+  "dateOfBirth": "1990-01-01",
+  "accountType": "PREMIUM",
+  "status": "ACTIVE",
+  "loyaltyPoints": 500,
+  "preferredLanguage": "en",
+  "timezone": "America/Denver"
+}
+
+### ============ ESTIMATE COST - READ (POST) ============
+POST http://localhost:8080/api/v1/customers/estimate/read
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ ESTIMATE COST - DELETE (DELETE) ============
+DELETE http://localhost:8080/api/v1/customers/estimate
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+### ============ ERROR TEST - WITHOUT AUTH HEADER ============
+GET http://localhost:8080/api/v1/customers/1
+Content-Type: application/json
+
+### ============ ERROR TEST - INVALID TOKEN ============
+GET http://localhost:8080/api/v1/customers/1
+Authorization: Bearer invalid-token
+Content-Type: application/json
+
+### ============ ERROR TEST - DUPLICATE EMAIL ============
+POST http://localhost:8080/api/v1/customers
+Authorization: Bearer secret-token-key
+Content-Type: application/json
+
+{
+  "firstName": "Duplicate",
+  "lastName": "Email",
+  "email": "customer1.dev@example.com",
+  "streetAddress": "999 Duplicate Lane",
+  "city": "Duplicate City",
+  "state": "DU",
+  "zipCode": "99999",
+  "country": "USA",
+  "dateOfBirth": "1995-06-10",
+  "accountType": "INDIVIDUAL",
+  "status": "ACTIVE",
+  "loyaltyPoints": 0,
+  "preferredLanguage": "en",
+  "timezone": "UTC"
+}
+
+### ============ ERROR TEST - NOT FOUND ============
+GET http://localhost:8080/api/v1/customers/99999
+Authorization: Bearer secret-token-key
+Content-Type: application/json
